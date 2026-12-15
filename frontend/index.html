@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Event & Workshop RSVP Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div>
+        <h1>Campus Tech Event & RSVP Hub</h1>
+        <p>Discover workshops, hackathons, and manage your registrations</p>
+      </div>
+      <button id="openCreateModalBtn" class="btn primary">+ Create Event</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Toast Notification Banner -->
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search by event title or venue..." />
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Workshop">Workshop</option>
+        <option value="Hackathon">Hackathon</option>
+        <option value="Tech Talk">Tech Talk</option>
+      </select>
+    </section>
+
+    <!-- Loading Indicator -->
+    <div id="loader" class="loader hidden">Loading events...</div>
+
+    <!-- Dynamic Events Grid -->
+    <section id="eventsGrid" class="grid"></section>
+  </main>
+
+  <!-- Create / Edit Event Modal -->
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="eventModalTitle">Create Event</h2>
+      <form id="eventForm">
+        <input type="hidden" id="eventId" />
+        <label>Event Title
+          <input type="text" id="title" required />
+        </label>
+        <label>Category
+          <select id="category" required>
+            <option value="Workshop">Workshop</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Tech Talk">Tech Talk</option>
+          </select>
+        </label>
+        <label>Date & Time
+          <input type="datetime-local" id="eventDate" required />
+        </label>
+        <label>Venue
+          <input type="text" id="venue" required />
+        </label>
+        <label>Seat Capacity
+          <input type="number" id="capacity" min="1" required />
+        </label>
+        <label>Description
+          <textarea id="description" rows="3"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" onclick="closeModals()">Cancel</button>
+          <button type="submit" class="btn primary">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RSVP & Attendees Modal -->
+  <div id="rsvpModal" class="modal hidden">
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h2 id="rsvpEventTitle">Event RSVP</h2>
+        <button class="btn secondary" onclick="closeModals()">Close</button>
+      </div>
+
+      <form id="rsvpForm" class="rsvp-form">
+        <input type="hidden" id="rsvpEventId" />
+        <input type="text" id="studentName" placeholder="Full Name" required />
+        <input type="email" id="studentEmail" placeholder="College Email" required />
+        <input type="text" id="rollNumber" placeholder="Roll Number" required />
+        <button type="submit" class="btn primary">Register Now</button>
+      </form>
+
+      <h3>Registered Attendees</h3>
+      <div id="attendeesList" class="attendees-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
